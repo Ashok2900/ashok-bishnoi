@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
 import { HomeStyles } from '../styles/homeStyles';
@@ -12,15 +12,19 @@ import EventCarousel from '../components/EventCarousel';
 
 const HomeScreen: React.FC = () => {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const carouselRef = useRef<any>(null);
 
-    const handleEventPress = (event:any) => {
+    const handleEventPress = (event: any) => {
         navigation.navigate('EventDetail', { event });
     };
 
     const handleSkipPress = () => {
-        // Handle skip logic here
-        console.log('Skip button pressed');
-    };
+        if (carouselRef.current && carouselRef.current.skipToNext) {
+            carouselRef.current.skipToNext();
+        } else {
+            console.log('Skip button pressed but carousel not ready');
+        }
+    };;
 
     return (
         <SafeAreaView edges={['top']} style={HomeStyles.safearea}>
