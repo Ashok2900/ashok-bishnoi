@@ -1,0 +1,25 @@
+import { ImageSourcePropType } from 'react-native';
+
+type ImageMap = {
+  annual: ImageSourcePropType;
+  cloud: ImageSourcePropType;
+  ml: ImageSourcePropType;
+  react: ImageSourcePropType;
+  jane: ImageSourcePropType;
+  john: ImageSourcePropType;
+  sarah: ImageSourcePropType;
+  background: ImageSourcePropType;
+};
+
+const ImagePath: ImageMap = {
+  annual: require('./images/annual.jpg'),
+  cloud: require('./images/cloud.jpg'),
+  ml: require('./images/ml.jpg'),
+  react: require('./images/react.jpg'),
+  jane: require('./images/jane.jpg'),
+  john: require('./images/john.jpg'),
+  sarah: require('./images/sarah.jpg'),
+  background: require('./images/background.jpg'),
+};
+
+export default ImagePath;
