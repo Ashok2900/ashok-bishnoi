@@ -84,4 +84,11 @@ export const QRCodeStyles = StyleSheet.create({
     color: colors.primary,
     fontWeight: '600',
   },
+  speakerText: {
+  fontSize: 14,
+  color: colors.text,
+  marginTop: 6,
+  textAlign: 'center',
+},
+
 });

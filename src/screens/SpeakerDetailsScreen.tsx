@@ -18,7 +18,7 @@ const SpeakerDetailsScreen: React.FC = ({ route }: any) => {
     return (
         <SafeAreaView edges={['top']} style={HomeStyles.safearea}>
             <TouchableOpacity style={speakerDetailsStyles.backButton} onPress={() => navigation.goBack()}>
-               <Ionicons name="arrow-back" size={22} color="#fff" />
+                <Ionicons name="arrow-back" size={22} color="#fff" />
             </TouchableOpacity>
             <ScrollView
                 style={globalStyles.container}
@@ -34,7 +34,7 @@ const SpeakerDetailsScreen: React.FC = ({ route }: any) => {
                 </Text>
 
                 <View style={speakerDetailsStyles.socialContainer}>
-                    <TouchableOpacity onPress={() => openLink('https://x.com')}>
+                    <TouchableOpacity onPress={() => openLink('https://www.linkedin.com/')}>
                         <Ionicons name="logo-linkedin" size={28} color="#0A66C2" />
                     </TouchableOpacity>
                     <TouchableOpacity onPress={() => openLink('https://x.com')}>

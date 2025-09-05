@@ -1,4 +1,3 @@
-// src/styles/homeStyles.ts
 import { StyleSheet } from 'react-native';
 import { colors } from './globalStyles';
 

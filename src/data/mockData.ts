@@ -25,6 +25,26 @@ export const featuredSpeakers: Speaker[] = [
   },
 ];
 
+// 👇 Each event has its own schedule
+export const eventSchedules: Record<string, ScheduleItem[]> = {
+  '1': [
+    { id: '1', title: 'Welcome & Intro', time: '10:00 AM - 10:15 AM', speaker: 'Host Team' },
+    { id: '2', title: 'React Native Best Practices', time: '10:15 AM - 11:00 AM', speaker: 'Jane Smith' },
+    { id: '3', title: 'Hands-on Workshop', time: '11:15 AM - 12:00 PM', speaker: 'Jane Smith' },
+  ],
+  '2': [
+    { id: '1', title: 'Keynote: AI in 2025', time: '2:00 PM - 2:30 PM', speaker: 'John Doe' },
+    { id: '2', title: 'Panel: AI & Ethics', time: '2:30 PM - 3:15 PM', speaker: 'Panelists' },
+    { id: '3', title: 'Machine Learning Demos', time: '3:30 PM - 5:00 PM', speaker: 'John Doe' },
+  ],
+  '3': [
+    { id: '1', title: 'Opening: Cloud Trends', time: '9:00 AM - 9:30 AM', speaker: 'Sarah Johnson' },
+    { id: '2', title: 'Scaling with Kubernetes', time: '9:45 AM - 11:00 AM', speaker: 'Sarah Johnson' },
+    { id: '3', title: 'DevOps Automation', time: '11:15 AM - 12:30 PM', speaker: 'Sarah Johnson' },
+    { id: '4', title: 'Networking & Expo', time: '2:00 PM - 4:00 PM', speaker: 'Industry Experts' },
+  ],
+};
+
 export const upcomingEvents: Event[] = [
   {
     id: '1',
@@ -52,27 +72,6 @@ export const upcomingEvents: Event[] = [
     image: ImagePath.cloud,
     description: 'Deep dive into cloud infrastructure and services.',
     speakers: [featuredSpeakers[2]],
-  },
-];
-
-export const scheduleData: ScheduleItem[] = [
-  {
-    id: '1',
-    title: 'Keynote: Future of Tech',
-    time: '10:00 AM - 10:45 AM',
-    speaker: 'Jane Smith',
-  },
-  {
-    id: '2',
-    title: 'React Native Best Practices',
-    time: '11:00 AM - 11:45 AM',
-    speaker: 'John Doe',
-  },
-  {
-    id: '3',
-    title: 'AI in Mobile Applications',
-    time: '1:00 PM - 1:45 PM',
-    speaker: 'Sarah Johnson',
   },
 ];
 

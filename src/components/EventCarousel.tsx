@@ -28,7 +28,7 @@ const SPACER = (screenWidth - CARD_WIDTH) / 2;
 // }
 
 
-interface EventCarouselProps {
+interface EventCarouselProps { 
     events: AppEvent[];
     onEventPress: (event: AppEvent) => void;
     onSkipPress?: () => void;

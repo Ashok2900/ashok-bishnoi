@@ -13,9 +13,9 @@ export const scheduleStyles = StyleSheet.create({
     paddingBottom: 32,
   },
   sectionHeaderGradient: {
-    height:50,
+    height: 50,
     paddingVertical: 8,
-    paddingHorizontal: 18,
+    paddingHorizontal: 10,
     borderRadius: 25,
     marginBottom: 10,
   },
@@ -53,4 +53,6 @@ export const scheduleStyles = StyleSheet.create({
     fontWeight: '600',
     color: colors.primary,
   },
+  noEventView: {flex:1,justifyContent: 'center', alignItems: 'center' },
+  noEventIcon: { width: 70, height: 70, resizeMode: 'contain' }
 });

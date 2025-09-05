@@ -9,6 +9,7 @@ type ImageMap = {
   john: ImageSourcePropType;
   sarah: ImageSourcePropType;
   background: ImageSourcePropType;
+  noEventIcon: ImageSourcePropType;
 };
 
 const ImagePath: ImageMap = {
@@ -20,6 +21,7 @@ const ImagePath: ImageMap = {
   john: require('./images/john.jpg'),
   sarah: require('./images/sarah.jpg'),
   background: require('./images/background.jpg'),
+  noEventIcon: require('./images/no-eve.png')
 };
 
 export default ImagePath;

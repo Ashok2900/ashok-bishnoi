@@ -19,6 +19,7 @@ import { useRegistrationStore } from '../store/zustand/useRegistrationStore';
 import uuid from 'react-native-uuid';
 import { RootStackParamList } from '../navigation/types';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { upcomingEvents } from '../data/mockData';
 
 type RegisterRouteProp = RouteProp<RootStackParamList, 'Register'>;
 type NavProp = NativeStackNavigationProp<RootStackParamList, 'Register'>;
@@ -26,6 +27,7 @@ type NavProp = NativeStackNavigationProp<RootStackParamList, 'Register'>;
 const RegisterScreen: React.FC = () => {
     const addRegistration = useRegistrationStore((state) => state.addRegistration);
     const route = useRoute<RegisterRouteProp>();
+    console.log('route==>', route)
     const navigation = useNavigation<NavProp>();
     const { eventId } = route.params;
     const [name, setName] = useState('dfdfgsdfghs');
@@ -35,6 +37,8 @@ const RegisterScreen: React.FC = () => {
     const [notes, setNotes] = useState('fgdjgfjdghfjdh');
 
     const handleSubmit = () => {
+        const event = upcomingEvents.find(e => e.id === eventId);
+
         const newReg = {
             id: uuid.v4().toString(),
             name,
@@ -42,10 +46,13 @@ const RegisterScreen: React.FC = () => {
             phone,
             ticketType,
             notes,
-            eventId: eventId,
+            eventId,
+            eventName: event?.title || '',
+            speakers: event?.speakers.map(s => ({ name: s.name, title: s.title })) || [],
         };
+
         addRegistration(newReg);
-         console.log('✅ Registration successful:', newReg);
+        console.log('Registration successful:', newReg);
 
         navigation.navigate('QRCodeScreen', { registrationId: newReg.id });
     };

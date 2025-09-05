@@ -1,10 +1,12 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { View, Text, FlatList, Animated, NativeSyntheticEvent, NativeScrollEvent, LayoutChangeEvent } from 'react-native';
+import { View, Text, FlatList, Animated, NativeSyntheticEvent, NativeScrollEvent, LayoutChangeEvent, Image } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
-import { scheduleData } from '../data/mockData';
-import LinearGradient from 'react-native-linear-gradient';
 import { scheduleStyles } from '../styles/scheduleStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRegistrationStore } from '../store/zustand/useRegistrationStore';
+import { upcomingEvents, eventSchedules } from '../data/mockData';
+import { ScheduleHeader } from '../components/ScheduleHeader';
+import ImagePath from '../assets';
 
 type ScheduleItemType = {
   id: string;
@@ -52,28 +54,30 @@ const ScheduleScreen: React.FC = () => {
   const [contentHeight, setContentHeight] = useState(0);
   const [listHeight, setListHeight] = useState(0);
 
-  const flatListData: ScheduleItemType[] = [
-  { id: 'header-1', type: 'header', title: 'Day 1 - Oct 15, 2025' },
-  ...scheduleData.map((item) => ({ ...item, id: `day1-${item.id}`, type: 'item' as const })),
-  { id: 'header-2', type: 'header', title: 'Day 2 - Oct 16, 2025' },
-  ...[...scheduleData].reverse().map((item) => ({ ...item, id: `day2-${item.id}`, type: 'item' as const })),
-];
+  const registrations = useRegistrationStore((state) => state.registrations);
+
+  const registeredEvents = upcomingEvents.filter((event) =>
+    registrations.some((reg) => reg.eventId === event.id)
+  );
+
+  const flatListData: ScheduleItemType[] = registeredEvents.flatMap((event, idx) => [
+    { id: `header-${idx}`, type: 'header', title: `${event.title} - ${event.date}` },
+    ...(eventSchedules[event.id] || []).map((item) => ({
+      ...item,
+      id: `event-${event.id}-${item.id}`,
+      type: 'item' as const,
+    })),
+  ]);
 
 
   useEffect(() => {
     const interval = setInterval(() => {
       if (flatListRef.current && contentHeight > listHeight) {
         let newOffset = scrollOffset + 1;
-
         if (newOffset >= contentHeight - listHeight) {
           newOffset = 0;
         }
-
-        flatListRef.current.scrollToOffset({
-          offset: newOffset,
-          animated: false,
-        });
-
+        flatListRef.current.scrollToOffset({ offset: newOffset, animated: false });
         setScrollOffset(newOffset);
       }
     }, 50);
@@ -85,23 +89,13 @@ const ScheduleScreen: React.FC = () => {
     setScrollOffset(event.nativeEvent.contentOffset.y);
   };
 
-  const handleContentSizeChange = (w: number, h: number) => {
-    setContentHeight(h);
-  };
-
-  const handleLayout = (event: LayoutChangeEvent) => {
-    setListHeight(event.nativeEvent.layout.height);
-  };
+  const handleContentSizeChange = (w: number, h: number) => setContentHeight(h);
+  const handleLayout = (event: LayoutChangeEvent) => setListHeight(event.nativeEvent.layout.height);
 
   const renderItem = ({ item, index }: { item: ScheduleItemType; index: number }) => {
     if (item.type === 'header') {
       return (
-        <LinearGradient
-          colors={['#3498db', '#2575fc']}
-          style={scheduleStyles.sectionHeaderGradient}
-        >
-          <Text style={scheduleStyles.sectionHeader}>{item.title}</Text>
-        </LinearGradient>
+        <ScheduleHeader title={item.title || ''} />
       );
     }
 
@@ -117,18 +111,31 @@ const ScheduleScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView edges={['top']} style={[globalStyles.container, globalStyles.contentContainer]} onLayout={handleLayout}>
-      <FlatList
-        ref={flatListRef}
-        data={flatListData}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={scheduleStyles.listContainer}
-        onScroll={handleScroll}
-        onContentSizeChange={handleContentSizeChange}
-        scrollEventThrottle={16}
-      />
+    <SafeAreaView
+      edges={['top']}
+      style={[globalStyles.container, globalStyles.contentContainer]}
+      onLayout={handleLayout}>
+      {registeredEvents.length === 0 ? (
+        <FlatList
+          ref={flatListRef}
+          data={flatListData}
+          keyExtractor={(item) => item.id}
+          renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={scheduleStyles.listContainer}
+          onScroll={handleScroll}
+          onContentSizeChange={handleContentSizeChange}
+          scrollEventThrottle={16}
+        />
+
+      ) : (
+        <View style={scheduleStyles.noEventView}>
+          <Image source={ImagePath.noEventIcon} style={scheduleStyles.noEventIcon} />
+          <Text style={{}}>You haven’t registered for any events yet.</Text>
+
+
+        </View>
+      )}
     </SafeAreaView>
   );
 };
