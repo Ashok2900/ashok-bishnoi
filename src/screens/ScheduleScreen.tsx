@@ -116,6 +116,13 @@ const ScheduleScreen: React.FC = () => {
       style={[globalStyles.container, globalStyles.contentContainer]}
       onLayout={handleLayout}>
       {registeredEvents.length === 0 ? (
+        <View style={scheduleStyles.noEventView}>
+          <Image source={ImagePath.noEventIcon} style={scheduleStyles.noEventIcon} />
+          <Text style={{}}>You haven’t registered for any events yet.</Text>
+        </View>
+
+      ) : (
+
         <FlatList
           ref={flatListRef}
           data={flatListData}
@@ -127,14 +134,6 @@ const ScheduleScreen: React.FC = () => {
           onContentSizeChange={handleContentSizeChange}
           scrollEventThrottle={16}
         />
-
-      ) : (
-        <View style={scheduleStyles.noEventView}>
-          <Image source={ImagePath.noEventIcon} style={scheduleStyles.noEventIcon} />
-          <Text style={{}}>You haven’t registered for any events yet.</Text>
-
-
-        </View>
       )}
     </SafeAreaView>
   );

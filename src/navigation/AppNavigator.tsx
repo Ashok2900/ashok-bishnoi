@@ -12,6 +12,8 @@ import SpeakerDetailsScreen from '../screens/SpeakerDetailsScreen';
 import { RootStackParamList, RootTabParamList } from './types';
 import EventDetailScreen from '../screens/EventDetailScreen';
 import QRCodeScreen from '../screens/QrCodeScreen';
+import CalendarScreen from '../screens/CalendarScreen';
+import { linking } from './linking';
 
 
 
@@ -45,13 +47,14 @@ const TabNavigator: React.FC = () => {
 
 const AppNavigator: React.FC = () => {
     return (
-        <NavigationContainer>
+        <NavigationContainer linking={linking}>
             <Stack.Navigator screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="Tabs" component={TabNavigator} />
                 <Stack.Screen name="Register" component={RegisterScreen} />
                 <Stack.Screen name="SpeakerDetails" component={SpeakerDetailsScreen} />
                 <Stack.Screen name="EventDetail" component={EventDetailScreen} />
                 <Stack.Screen name="QRCodeScreen" component={QRCodeScreen} />
+                <Stack.Screen name="Calendar" component={CalendarScreen} />
 
             </Stack.Navigator>
         </NavigationContainer>

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useImperativeHandle, forwardRef } from 'react';
+import React, { useState, useRef, useEffect, useImperativeHandle, forwardRef, useMemo } from 'react';
 import {
     View,
     Text,
@@ -16,22 +16,11 @@ const { width: screenWidth } = Dimensions.get('window');
 const CARD_WIDTH = screenWidth * 0.85;
 const SPACER = (screenWidth - CARD_WIDTH) / 2;
 
-// interface Event {
-//     id: string;
-//     title: string;
-//     date: string;
-//     time: string;
-//     image: any;
-//     description: string;
-//     speakers: any[];
-//     color?: string;
-// }
-
-
-interface EventCarouselProps { 
+interface EventCarouselProps {
     events: AppEvent[];
     onEventPress: (event: AppEvent) => void;
     onSkipPress?: () => void;
+    onCalendarPress?: (event: AppEvent) => void;
 }
 
 const themeColors = ['#d6ecfa', '#ffeaa7', '#dff6e3'];
@@ -41,7 +30,7 @@ interface EventCarouselHandle {
 }
 
 const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
-    ({ events, onEventPress, onSkipPress }, ref) => {
+    ({ events, onEventPress, onSkipPress, onCalendarPress }, ref) => {
 
         const [currentIndex, setCurrentIndex] = useState(0);
         const scrollX = useRef(new Animated.Value(0)).current;
@@ -54,10 +43,17 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
                 let nextIndex = (currentIndex + 1) % events.length;
                 setCurrentIndex(nextIndex);
 
-                flatListRef.current?.scrollToIndex({
-                    index: nextIndex + 1,
-                    animated: true,
-                });
+                // Add error handling for scrollToIndex
+                if (flatListRef.current) {
+                    try {
+                        flatListRef.current.scrollToIndex({
+                            index: nextIndex + 1,
+                            animated: true,
+                        });
+                    } catch (error) {
+                        console.warn('Failed to scroll to index in skipToNext:', error);
+                    }
+                }
 
                 if (onSkipPress) onSkipPress();
             },
@@ -74,7 +70,6 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
             rightSpacer,
         ];
 
-
         useEffect(() => {
             startAutoSlide();
             return () => stopAutoSlide();
@@ -85,11 +80,19 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
             stopAutoSlide();
             intervalRef.current = setInterval(() => {
                 let nextIndex = (currentIndex + 1) % events.length;
-                flatListRef.current?.scrollToIndex({
-                    index: nextIndex + 1,
-                    animated: true,
-                });
                 setCurrentIndex(nextIndex);
+
+                // Add null check and error handling for scrollToIndex
+                if (flatListRef.current) {
+                    try {
+                        flatListRef.current.scrollToIndex({
+                            index: nextIndex + 1,
+                            animated: true,
+                        });
+                    } catch (error) {
+                        console.warn('Failed to scroll to index:', error);
+                    }
+                }
             }, 2000);
         };
 
@@ -100,12 +103,12 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
             }
         };
 
-        const formatTitle = (title: string) => {
+        const formatTitle = useMemo(() => (title: string) => {
             return title
                 .split(' ')
                 .map((word, idx) => ((idx + 1) % 2 === 0 ? word + '\n' : word))
                 .join(' ');
-        };
+        }, []);
 
         const renderItem = ({ item, index }: { item: any; index: number }) => {
             if (item.spacer) {
@@ -141,10 +144,20 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
                     ]}
                 >
                     <View style={[styles.card, { backgroundColor: item.color }]}>
-                        <View style={styles.calendarPill}>
+                        <TouchableOpacity
+                            style={styles.calendarPill}
+                            onPress={() => {
+                                console.log('Calendar button pressed for event:', item.title);
+                                if (onCalendarPress) {
+                                    onCalendarPress(item);
+                                }
+                            }}
+                            activeOpacity={0.7}
+
+                        >
                             <Calendar size={14} color="#000" />
                             <Text style={styles.dateText}>{item.date}</Text>
-                        </View>
+                        </TouchableOpacity>
 
                         <View style={styles.featuredEventContent}>
                             <Text style={styles.subtitle}>{formatTitle(item.title)}</Text>
@@ -188,8 +201,8 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
                     onMomentumScrollEnd={(e) => {
                         const contentOffset = e.nativeEvent.contentOffset.x;
                         const index = Math.round(contentOffset / CARD_WIDTH);
-                        setCurrentIndex(index - 1); // adjust for spacer
-                        startAutoSlide(); // restart timer after manual swipe
+                        setCurrentIndex(index - 1);
+                        startAutoSlide();
                     }}
                     scrollEventThrottle={16}
                 />
@@ -199,7 +212,7 @@ const EventCarousel = forwardRef<EventCarouselHandle, EventCarouselProps>(
 
 const styles = StyleSheet.create({
     container: {
-        marginVertical: 20,
+        // marginVertical: 20,
     },
     cardContainer: {
         width: CARD_WIDTH,
@@ -222,24 +235,25 @@ const styles = StyleSheet.create({
         }),
     },
     calendarPill: {
-        position: 'absolute',
-        top: 20,
-        right: 12,
+        // position: 'absolute',
+        // top: 16,
+        // right: 16,
         flexDirection: 'row',
-        alignItems: 'center',
+        width: '40%',
         backgroundColor: '#fff',
         borderRadius: 20,
-        paddingVertical: 4,
-        paddingHorizontal: 10,
+        paddingVertical: 8,
+        justifyContent: 'center',
+        alignSelf: 'flex-end',
         ...Platform.select({
             ios: {
                 shadowColor: '#000',
                 shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.1,
-                shadowRadius: 4,
+                shadowOpacity: 0.15,
+                shadowRadius: 6,
             },
             android: {
-                elevation: 2,
+                elevation: 3,
             },
         }),
     },

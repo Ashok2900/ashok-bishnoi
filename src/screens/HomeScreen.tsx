@@ -16,6 +16,7 @@ const HomeScreen: React.FC = () => {
 
     const handleEventPress = (event: any) => {
         navigation.navigate('EventDetail', { event });
+
     };
 
     const handleSkipPress = () => {
@@ -33,15 +34,12 @@ const HomeScreen: React.FC = () => {
                 style={globalStyles.container}>
                 <View style={globalStyles.contentContainer}>
                     <Text style={globalStyles.title}>Event Platform</Text>
-
-
                     <EventCarousel
                         events={upcomingEvents}
                         onEventPress={handleEventPress}
                         onSkipPress={handleSkipPress}
+                        onCalendarPress={(event) => navigation.navigate("Calendar", { selectedDate: event.date })}
                     />
-
-
                     <View style={HomeStyles.horizontalScrollContainer}>
                         <Text style={globalStyles.subtitle}>Upcoming Events</Text>
                         <ScrollView
@@ -52,6 +50,7 @@ const HomeScreen: React.FC = () => {
                                 <EventCard
                                     key={event.id}
                                     onPress={() => navigation.navigate('EventDetail', { event })}
+
                                     event={event}
                                     style={[HomeStyles.eventCard, globalStyles.cardPadding]}
                                 />
@@ -72,7 +71,8 @@ const HomeScreen: React.FC = () => {
                                     style={[globalStyles.card, HomeStyles.speakerCard]}
                                     onPress={() =>
                                         navigation.navigate('SpeakerDetails', { speaker })
-                                    }>
+                                    }
+                                >
                                     <Image
                                         source={speaker.image}
                                         style={HomeStyles.speakerImage}

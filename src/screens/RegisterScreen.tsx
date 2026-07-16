@@ -30,11 +30,11 @@ const RegisterScreen: React.FC = () => {
     console.log('route==>', route)
     const navigation = useNavigation<NavProp>();
     const { eventId } = route.params;
-    const [name, setName] = useState('dfdfgsdfghs');
-    const [email, setEmail] = useState('dyjgf');
+    const [name, setName] = useState('Ashok');
+    const [email, setEmail] = useState('aks@yopmail.com');
     const [phone, setPhone] = useState('1234546');
-    const [ticketType, setTicketType] = useState('Student');
-    const [notes, setNotes] = useState('fgdjgfjdghfjdh');
+    const [ticketType, setTicketType] = useState('Employee');
+    const [notes, setNotes] = useState('vjkjhkjhjkzcv');
 
     const handleSubmit = () => {
         const event = upcomingEvents.find(e => e.id === eventId);

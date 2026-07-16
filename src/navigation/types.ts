@@ -1,4 +1,4 @@
-import { Speaker } from "../types";
+ import { Speaker, Event } from "../types";
 
 export type RootTabParamList = {
     Home: undefined;
@@ -10,8 +10,9 @@ export type RootTabParamList = {
 
 export type RootStackParamList = {
     Tabs: undefined;
-     Register: { eventId: string };
+    Register: { eventId: string };
     SpeakerDetails: { speaker: Speaker };
     EventDetail: { event: Event };
-    QRCodeScreen: { registrationId: string }; 
+    QRCodeScreen: { registrationId: string };
+    Calendar: { selectedDate?: string };
 };

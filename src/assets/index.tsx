@@ -8,6 +8,9 @@ type ImageMap = {
   jane: ImageSourcePropType;
   john: ImageSourcePropType;
   sarah: ImageSourcePropType;
+  alex: ImageSourcePropType;
+  davi: ImageSourcePropType;
+  lisa: ImageSourcePropType;
   background: ImageSourcePropType;
   noEventIcon: ImageSourcePropType;
 };
@@ -20,6 +23,9 @@ const ImagePath: ImageMap = {
   jane: require('./images/jane.jpg'),
   john: require('./images/john.jpg'),
   sarah: require('./images/sarah.jpg'),
+  alex: require('./images/alex.jpg'),
+  davi: require('./images/davi.jpg'),
+  lisa: require('./images/lisa.jpg'),
   background: require('./images/background.jpg'),
   noEventIcon: require('./images/no-eve.png')
 };
